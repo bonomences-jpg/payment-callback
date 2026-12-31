@@ -9,13 +9,13 @@ app.use(express.json());
 
 const logFile = path.join("/tmp", "payment_log.txt");
 
-// Halaman pengecekan server
-app.get("/", (req, res) => {
+// Halaman utama
+app.get("/api", (req, res) => {
   res.send("Payment Callback Server Aktif!");
 });
 
-// Endpoint callback payment gateway
-app.post("/callback", (req, res) => {
+// Payment callback
+app.post("/api", (req, res) => {
   const ip =
     req.headers["x-forwarded-for"] ||
     req.socket.remoteAddress;
